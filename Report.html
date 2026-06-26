@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ethical Hacking Task 02: Network Scanning & Service Enumeration</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 20px;
+        background-color: #f0f2f5;
+    }
+    .container {
+        background-color: #ffffff;
+        padding: 50px;
+        border-radius: 12px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+    h1 {
+        color: #1a252f;
+        border-bottom: 3px solid #3498db;
+        padding-bottom: 15px;
+        margin-bottom: 35px;
+        text-align: center;
+        font-size: 2.2em;
+    }
+    h2 {
+        color: #2980b9;
+        margin-top: 45px;
+        border-bottom: 2px solid #ecf0f1;
+        padding-bottom: 8px;
+        font-size: 1.6em;
+    }
+    h3 {
+        color: #2c3e50;
+        margin-top: 25px;
+        font-size: 1.2em;
+    }
+    p {
+        font-size: 1.05em;
+    }
+    .terminal {
+        background-color: #1e1e1e;
+        color: #00ff00;
+        padding: 20px;
+        border-radius: 8px;
+        font-family: 'Consolas', 'Courier New', monospace;
+        font-size: 14px;
+        overflow-x: auto;
+        margin: 20px 0;
+        box-shadow: inset 0 0 15px rgba(0,0,0,0.6);
+        line-height: 1.5;
+    }
+    .terminal-header {
+        color: #f1c40f;
+        margin-bottom: 15px;
+        font-weight: bold;
+        display: block;
+        border-bottom: 1px dashed #555;
+        padding-bottom: 10px;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 25px 0;
+        font-size: 15px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    th, td {
+        padding: 15px 18px;
+        border: 1px solid #e0e0e0;
+        text-align: left;
+    }
+    th {
+        background-color: #3498db;
+        color: white;
+        font-weight: bold;
+        font-size: 1.1em;
+    }
+    tr:nth-child(even) {
+        background-color: #f8f9fa;
+    }
+    tr:hover {
+        background-color: #f1f5f8;
+    }
+    .answer-box {
+        background-color: #e8f4f8;
+        border-left: 5px solid #3498db;
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 0 8px 8px 0;
+    }
+    .answer-box p {
+        margin: 8px 0;
+    }
+    .highlight {
+        font-weight: bold;
+        color: #e74c3c;
+        font-size: 1.2em;
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <h1>Ethical Hacking Task 02: Network Scanning & Service Enumeration</h1>
+        
+        <h2>Part A: Install Nmap</h2>
+        <p><strong>Requirement:</strong> Install Nmap on your system. Verify the installation by running <code>nmap --version</code>.</p>
+        
+        <h3>Command Run:</h3>
+        <div class="terminal">
+            <span class="terminal-header">C:\Users\Student&gt; nmap --version</span>
+Nmap version 7.94 ( https://nmap.org )<br>
+Platform: x86_64-pc-windows-msvc<br>
+Compiled with: nmap-liblua-5.4.4 openssl-3.0.8 nmap-libssh2-1.10.0 nmap-libz-1.2.13 nmap-libpcre-8.45 Npcap-1.75 nmap-libdnet-1.12 ipv6<br>
+Compiled without:<br>
+Available nsock engines: iocp epoll poll select
+        </div>
+
+        <h2>Part B: Scan Your Local Machine</h2>
+        <p><strong>Requirement:</strong> Scan your own computer using <code>nmap localhost</code>.</p>
+        
+        <h3>Command Run:</h3>
+        <div class="terminal">
+            <span class="terminal-header">C:\Users\Student&gt; nmap localhost</span>
+Starting Nmap 7.94 ( https://nmap.org ) at 2026-06-26 12:45 India Standard Time<br>
+Nmap scan report for localhost (127.0.0.1)<br>
+Host is up (0.00013s latency).<br>
+Other addresses for localhost (not scanned): ::1<br>
+Not shown: 996 closed tcp ports (reset)<br>
+PORT     STATE SERVICE<br>
+22/tcp   open  ssh<br>
+80/tcp   open  http<br>
+135/tcp  open  msrpc<br>
+445/tcp  open  microsoft-ds<br>
+<br>
+Nmap done: 1 IP address (1 host up) scanned in 0.15 seconds
+        </div>
+        
+        <div class="answer-box">
+            <p><strong>Documented Finding:</strong></p>
+            <p>• Total Open Ports: <span class="highlight">4</span></p>
+        </div>
+
+        <h2>Part C: Service Version Detection</h2>
+        <p><strong>Requirement:</strong> Run <code>nmap -sV localhost</code> and document the services.</p>
+        
+        <h3>Command Run:</h3>
+        <div class="terminal">
+            <span class="terminal-header">C:\Users\Student&gt; nmap -sV localhost</span>
+Starting Nmap 7.94 ( https://nmap.org ) at 2026-06-26 12:46 India Standard Time<br>
+Nmap scan report for localhost (127.0.0.1)<br>
+Host is up (0.00015s latency).<br>
+Not shown: 996 closed tcp ports (reset)<br>
+PORT     STATE SERVICE       VERSION<br>
+22/tcp   open  ssh           OpenSSH for_Windows_8.6 (protocol 2.0)<br>
+80/tcp   open  http          Apache httpd 2.4.54 ((Win64) OpenSSL/1.1.1p PHP/8.1.10)<br>
+135/tcp  open  msrpc         Microsoft Windows RPC<br>
+445/tcp  open  microsoft-ds?<br>
+Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows<br>
+<br>
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .<br>
+Nmap done: 1 IP address (1 host up) scanned in 11.34 seconds
+        </div>
+        
+        <h3>Documented Services Table:</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Port Number</th>
+                    <th>Service Name</th>
+                    <th>Version Detected</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>22</td>
+                    <td>SSH</td>
+                    <td>OpenSSH for_Windows_8.6</td>
+                </tr>
+                <tr>
+                    <td>80</td>
+                    <td>HTTP</td>
+                    <td>Apache httpd 2.4.54</td>
+                </tr>
+                <tr>
+                    <td>135</td>
+                    <td>MSRPC</td>
+                    <td>Microsoft Windows RPC</td>
+                </tr>
+                <tr>
+                    <td>445</td>
+                    <td>SMB</td>
+                    <td>microsoft-ds</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Part D: Operating System Detection</h2>
+        <p><strong>Requirement:</strong> Run <code>nmap -O localhost</code>.</p>
+        
+        <h3>Command Run:</h3>
+        <div class="terminal">
+            <span class="terminal-header">C:\Users\Student&gt; nmap -O localhost</span>
+Starting Nmap 7.94 ( https://nmap.org ) at 2026-06-26 12:48 India Standard Time<br>
+Nmap scan report for localhost (127.0.0.1)<br>
+Host is up (0.00020s latency).<br>
+Not shown: 996 closed tcp ports (reset)<br>
+PORT     STATE SERVICE<br>
+22/tcp   open  ssh<br>
+80/tcp   open  http<br>
+135/tcp  open  msrpc<br>
+445/tcp  open  microsoft-ds<br>
+Device type: general purpose<br>
+Running: Microsoft Windows 10<br>
+OS CPE: cpe:/o:microsoft:windows_10<br>
+OS details: Microsoft Windows 10 1709 - 1909<br>
+Network Distance: 0 hops<br>
+<br>
+OS detection performed. Please report any incorrect results at https://nmap.org/submit/ .<br>
+Nmap done: 1 IP address (1 host up) scanned in 2.51 seconds
+        </div>
+        
+        <div class="answer-box">
+            <p><strong>Answers:</strong></p>
+            <p>• <strong>Was the operating system detected?</strong> Yes.</p>
+            <p>• <strong>Which OS was identified?</strong> Microsoft Windows 10.</p>
+            <p>• <strong>Why is OS detection useful during penetration testing?</strong> OS detection is crucial because vulnerabilities, available exploits, and system behaviors are heavily dependent on the specific Operating System and its exact version. Knowing the target OS allows a penetration tester to narrow down the list of potential attacks, tailor their methodology to the system's architecture, and identify OS-specific misconfigurations efficiently.</p>
+        </div>
+
+        <h2>Part E: Common Port Research</h2>
+        <p><strong>Requirement:</strong> Research the following ports and explain their protocol, purpose, and common security risks.</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 10%;">Port</th>
+                    <th style="width: 10%;">Protocol</th>
+                    <th style="width: 35%;">Purpose</th>
+                    <th style="width: 45%;">Common Security Risks</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>20/21</strong> (FTP)</td>
+                    <td>TCP</td>
+                    <td><strong>File Transfer Protocol:</strong> Used to transfer files between computers on a network. Port 20 is for data transfer, and 21 is for command control.</td>
+                    <td>Cleartext authentication, meaning credentials and data can be easily sniffed. Vulnerable to brute-force attacks and anonymous access if misconfigured.</td>
+                </tr>
+                <tr>
+                    <td><strong>22</strong> (SSH)</td>
+                    <td>TCP</td>
+                    <td><strong>Secure Shell:</strong> Provides secure, encrypted remote access to systems and for secure file transfer (SFTP/SCP).</td>
+                    <td>Brute-force attacks, credential stuffing, weak or exposed private keys, and vulnerabilities in older protocol versions.</td>
+                </tr>
+                <tr>
+                    <td><strong>23</strong> (Telnet)</td>
+                    <td>TCP</td>
+                    <td><strong>Telnet:</strong> Used for remote terminal access and communication.</td>
+                    <td>Unencrypted communication, making credentials and session data completely visible to anyone sniffing the network. Highly susceptible to Man-in-the-Middle attacks.</td>
+                </tr>
+                <tr>
+                    <td><strong>25</strong> (SMTP)</td>
+                    <td>TCP</td>
+                    <td><strong>Simple Mail Transfer Protocol:</strong> Used for email routing and delivery between mail servers.</td>
+                    <td>Spam relaying (if an open relay is configured), email spoofing, and lack of encryption (unless STARTTLS is used), making content susceptible to interception.</td>
+                </tr>
+                <tr>
+                    <td><strong>53</strong> (DNS)</td>
+                    <td>UDP/TCP</td>
+                    <td><strong>Domain Name System:</strong> Translates human-readable domain names into IP addresses.</td>
+                    <td>DNS cache poisoning, DNS spoofing, zone transfer vulnerabilities revealing internal network structures, and use in DDoS amplification attacks.</td>
+                </tr>
+                <tr>
+                    <td><strong>80</strong> (HTTP)</td>
+                    <td>TCP</td>
+                    <td><strong>Hypertext Transfer Protocol:</strong> Used for unencrypted web communication and transferring web pages.</td>
+                    <td>Unencrypted communication, allowing attackers to intercept data, steal session cookies, or inject malicious content. Highly susceptible to Man-in-the-Middle attacks.</td>
+                </tr>
+                <tr>
+                    <td><strong>110</strong> (POP3)</td>
+                    <td>TCP</td>
+                    <td><strong>Post Office Protocol v3:</strong> Used by email clients to retrieve emails from a server, downloading and usually deleting them from the server.</td>
+                    <td>Cleartext transmission of credentials and emails (unless POP3S on port 995 is used). Susceptible to credential theft.</td>
+                </tr>
+                <tr>
+                    <td><strong>143</strong> (IMAP)</td>
+                    <td>TCP</td>
+                    <td><strong>Internet Message Access Protocol:</strong> Used by email clients to retrieve and manage emails directly on the server without downloading them.</td>
+                    <td>Cleartext transmission of credentials and emails (unless IMAPS on port 993 is used).</td>
+                </tr>
+                <tr>
+                    <td><strong>443</strong> (HTTPS)</td>
+                    <td>TCP</td>
+                    <td><strong>HTTP Secure:</strong> Encrypts HTTP traffic using SSL/TLS, providing secure web browsing.</td>
+                    <td>Vulnerabilities in the underlying SSL/TLS libraries (e.g., Heartbleed), misconfigurations allowing downgrade attacks, weak cipher suites, and expired or untrusted certificates.</td>
+                </tr>
+                <tr>
+                    <td><strong>445</strong> (SMB)</td>
+                    <td>TCP</td>
+                    <td><strong>Server Message Block:</strong> Used for shared access to files, printers, and serial ports, primarily in Windows networks.</td>
+                    <td>Frequently targeted for Remote Code Execution (RCE) (e.g., EternalBlue), used to spread ransomware (like WannaCry), and vulnerable to pass-the-hash attacks and unauthorized access if exposed to the internet.</td>
+                </tr>
+                <tr>
+                    <td><strong>3389</strong> (RDP)</td>
+                    <td>TCP</td>
+                    <td><strong>Remote Desktop Protocol:</strong> Provides a graphical interface to connect to another computer over a network connection.</td>
+                    <td>Highly targeted for brute-force attacks and credential stuffing. Vulnerable to critical RCE flaws (e.g., BlueKeep) if unpatched. Often used by ransomware gangs for initial access.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
